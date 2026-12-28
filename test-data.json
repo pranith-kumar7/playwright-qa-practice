@@ -1,0 +1,49 @@
+{
+  "checkoutUsers": [
+    {
+      "id": "valid-user",
+      "scenario": "Valid standard checkout details",
+      "firstName": "Aarav",
+      "lastName": "Sharma",
+      "postalCode": "94105",
+      "expectedResult": "pass",
+      "notes": "Baseline happy-path user"
+    },
+    {
+      "id": "invalid-zip",
+      "scenario": "Invalid postal code format (letters and symbol)",
+      "firstName": "Priya",
+      "lastName": "Patel",
+      "postalCode": "ABC-999",
+      "expectedResult": "fail",
+      "notes": "Triggers postal format validation on strict checkout forms; SauceDemo typically allows non-empty strings"
+    },
+    {
+      "id": "special-chars-name",
+      "scenario": "Special characters and accents in name",
+      "firstName": "José",
+      "lastName": "O'Connor-Müller",
+      "postalCode": "10001",
+      "expectedResult": "pass",
+      "notes": "Verifies UTF-8 accents, apostrophe, and hyphen handling"
+    },
+    {
+      "id": "empty-fields",
+      "scenario": "All checkout fields left blank",
+      "firstName": "",
+      "lastName": "",
+      "postalCode": "",
+      "expectedResult": "fail",
+      "notes": "Triggers required-field validation error"
+    },
+    {
+      "id": "boundary-length",
+      "scenario": "Boundary-length first name (50 chars) and short last name (2 chars)",
+      "firstName": "Bartholomew-Fitzgerald-Montgomery-Wellington-Smith",
+      "lastName": "Li",
+      "postalCode": "99950",
+      "expectedResult": "pass",
+      "notes": "Checks layout wrapping, DB column limits, and short-name acceptance"
+    }
+  ]
+}
